@@ -7,7 +7,11 @@ CONF_DEVICE_ID = "device_id"
 CONF_AUTO_LOCK_SECONDS = "auto_lock_seconds"
 CONF_GATE_SENSOR = "gate_sensor"  # entity whose state is "open" / "closed" (a Frigate state classifier)
 
-# Lock DP codes (Tuya category jtmspro, Wi-Fi low-power lock)
+REGIONS = ["us", "eu", "cn", "in"]  # Tuya data centers: openapi.tuya<region>.com
+DEFAULT_AUTO_LOCK_SECONDS = 5
+LOCK_CATEGORIES = ("ms", "jtmspro", "videolock")  # Tuya device categories offered first in the setup flow
+
+# Lock DP codes (Tuya categories jtmspro and videolock, Wi-Fi locks)
 DP_DOORBELL = "doorbell"
 DP_BATTERY = "residual_electricity"
 DP_ALARM = "alarm_lock"

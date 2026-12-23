@@ -20,16 +20,15 @@ For each lock:
 
 Most of these locks have no locked/unlocked data point, so the state is derived:
 
-- `unlocked` for `auto_lock_seconds` after any unlock report, then `locked`.
-- `open` while the optional `gate_sensor` entity reads `open` (for example a camera state classifier watching a gate).
+- `unlocked` for the configured number of seconds after any unlock report, then `locked`.
+- `open` while the optional open/closed sensor reads `open` (for example a camera state classifier watching a gate).
 - `jammed` after a bolt alarm, until the next unlock.
 
 ## Requirements
 
 - A cloud project on the [Tuya IoT platform](https://iot.tuya.com) with your Tuya or Smart Life app account linked to it.
 - The **Message Service** enabled for that project.
-- The project's Access ID (client id) and Access Secret (client secret).
-- The device id of each lock, shown on the project's Devices page.
+- The project's Access ID and Access Secret.
 
 Tested with Tuya lock categories `jtmspro` and `videolock`.
 
@@ -41,9 +40,17 @@ By hand: copy `custom_components/tuya_v2` into the `custom_components` folder of
 
 The integration's domain is `tuya_v2`, a retired Tuya domain. It is used so that Home Assistant shows the Tuya logo for it.
 
-## Configure
+## Set up
 
-Add this to `configuration.yaml` and restart. Keep the credentials in `secrets.yaml`.
+1. Go to Settings > Devices & services > Add integration and pick **Tuya Cloud Lock**.
+2. Enter the project's Access ID, Access Secret and data center.
+3. Pick the lock from the list of your project's devices (or type its device id), and give it a name.
+
+To add another lock or remove one, open the integration and press **Configure**.
+
+## YAML (optional)
+
+A block in `configuration.yaml` still works. It is imported at every start and overwrites what the UI stored, so use one or the other. Keep the credentials and device ids in `secrets.yaml`.
 
 ```yaml
 tuya_v2:
@@ -57,8 +64,8 @@ tuya_v2:
       gate_sensor: sensor.front_gate_state # optional, reads "open" or "closed"
 ```
 
-The YAML is imported into a config entry at startup and imported again whenever it changes.
+To move from YAML to the UI, start Home Assistant once with the block in place, then delete the block. The entry keeps the credentials and locks.
 
 ## Privacy
 
-Never commit your Access ID, Access Secret or device ids. Use `!secret` for all of them.
+Never commit your Access ID, Access Secret or device ids.
